@@ -1,0 +1,22 @@
+# Build output
+route_planner
+*.o
+*.out
+*.exe
+
+# CMake
+build/
+CMakeFiles/
+CMakeCache.txt
+
+# VS Code
+.vscode/
+
+# CLion
+.idea/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log

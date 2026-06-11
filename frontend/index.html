@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Route Planner Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">C++ route engine preview</p>
+        <h1>Smart Route Planner</h1>
+      </div>
+      <div class="status-strip">
+        <span class="status-dot"></span>
+        <span>JSON mock mode</span>
+      </div>
+    </header>
+
+    <section class="dashboard">
+      <aside class="controls-panel" aria-label="Route controls">
+        <div class="panel-heading">
+          <h2>Route Query</h2>
+          <p>Configure the same inputs used by the CLI.</p>
+        </div>
+
+        <form id="routeForm" class="controls-grid">
+          <label>
+            Source
+            <select id="sourceSelect" name="source"></select>
+          </label>
+
+          <label>
+            Destination
+            <select id="destinationSelect" name="destination"></select>
+          </label>
+
+          <label>
+            Optimization
+            <select id="optimizationSelect" name="optimization">
+              <option value="shortest distance">Shortest distance</option>
+              <option value="fastest time">Fastest time</option>
+              <option value="balanced route" selected>Balanced route</option>
+            </select>
+          </label>
+
+          <label>
+            Algorithm
+            <select id="algorithmSelect" name="algorithm">
+              <option value="Dijkstra" selected>Dijkstra</option>
+              <option value="A* Search">A* Search</option>
+              <option value="Compare both">Compare both</option>
+            </select>
+          </label>
+
+          <label>
+            Hour
+            <input id="hourInput" name="hour" type="range" min="0" max="23" value="9">
+            <span id="hourValue" class="range-value">09:00</span>
+          </label>
+
+          <fieldset>
+            <legend>Day type</legend>
+            <div class="segmented-control">
+              <label>
+                <input type="radio" name="dayType" value="Weekday" checked>
+                <span>Weekday</span>
+              </label>
+              <label>
+                <input type="radio" name="dayType" value="Weekend">
+                <span>Weekend</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="primary-action">Generate routes</button>
+        </form>
+      </aside>
+
+      <section class="map-panel" aria-label="Route map">
+        <div class="panel-heading map-heading">
+          <div>
+            <h2>City Route Map</h2>
+            <p id="selectedRouteLabel">Route 1 selected</p>
+          </div>
+          <div class="legend">
+            <span><i class="legend-node"></i> Node</span>
+            <span><i class="legend-active"></i> Route</span>
+          </div>
+        </div>
+        <div id="gridMap" class="grid-map"></div>
+      </section>
+
+      <section class="metrics-panel" aria-label="Route results">
+        <div class="panel-heading results-heading">
+          <div>
+            <h2>Top Routes</h2>
+            <p id="resultSummary">A1 to E5, balanced route</p>
+          </div>
+          <span id="modelBadge" class="model-badge">rule_based</span>
+        </div>
+
+        <div id="routeCards" class="route-cards"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Path</th>
+                <th>Distance</th>
+                <th>Time</th>
+                <th>Traffic</th>
+                <th>Score</th>
+                <th>Expanded</th>
+              </tr>
+            </thead>
+            <tbody id="routesTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
